@@ -228,6 +228,14 @@ FIREBASE_WEB_STORAGE_BUCKET = os.environ.get(
 FIREBASE_WEB_MESSAGING_SENDER_ID = os.environ.get('FIREBASE_WEB_MESSAGING_SENDER_ID', '')
 FIREBASE_WEB_APP_ID = os.environ.get('FIREBASE_WEB_APP_ID', '')
 
+# TextBee: warning and critical alerts are sent through the registered Android device.
+TEXTBEE_API_KEY = os.environ.get('TEXTBEE_API_KEY', '')
+TEXTBEE_DEVICE_ID = os.environ.get('TEXTBEE_DEVICE_ID', '')
+TEXTBEE_BASE_URL = os.environ.get(
+    'TEXTBEE_BASE_URL',
+    'https://api.textbee.dev/api/v1',
+)
+
 # ---------------------------------------------------------------------------
 # Predictions: rain + malabo na bukal (turbid spring water)
 # ---------------------------------------------------------------------------
