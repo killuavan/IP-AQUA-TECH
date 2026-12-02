@@ -100,7 +100,7 @@ class NotificationModelTest(TestCase):
             payload['message'],
             'WARNING: Water Quality - First Level Warning\n'
             'pH 7.54 | TDS 100.85 | Turbidity 0.63 | Temp 23.94 C\n'
-            'Kailangan nang palitan ang filter.',
+            'The filter needs to be replaced.',
         )
         self.assertLessEqual(len(payload['message']), 160)
         self.assertEqual(payload['recipients'], ['+639123456789'])
@@ -128,7 +128,7 @@ class NotificationModelTest(TestCase):
             )
 
         payload = json.loads(mock_urlopen.call_args.args[0].data)
-        self.assertIn('Kailangan nang palitan ang filter.', payload['message'])
+        self.assertIn('The filter needs to be replaced.', payload['message'])
         self.assertLessEqual(len(payload['message']), 160)
 
     @override_settings(

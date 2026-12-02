@@ -10,6 +10,7 @@
         <div class="d-flex flex-wrap align-items-center gap-2 mb-1">
           {% if auto_predict_enabled %}<span class="badge rounded-pill bg-success">Auto ON</span>{% endif %}
           {% if monthly_ml_trained %}<span class="badge rounded-pill" style="background:#e8f6f9;color:var(--aqua-primary);">ML ready</span>{% endif %}
+          {% if monthly_test_accuracy_label %}<span class="badge rounded-pill bg-info text-dark">Test accuracy: {{ monthly_test_accuracy_label }}</span>{% endif %}
         </div>
         <div class="d-flex flex-wrap align-items-center gap-2">
           <span class="text-muted">{{ predict_target.current_month_label }}</span>
@@ -33,6 +34,28 @@
 {% with m=latest_monthly %}
 
 <h2 class="section-title"><i class="fas fa-brain"></i> Results <span class="section-line"></span></h2>
+<div class="card card-aqua mb-4">
+  <div class="card-header"><span><i class="fas fa-cloud-rain me-2"></i>Rain Level Guide</span></div>
+  <div class="card-body">
+    <div class="row g-3">
+      <div class="col-md-4">
+        <div class="small">
+          <strong class="text-warning">DRY:</strong> 40 mm - low or light rainfall for the month.
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="small">
+          <strong class="text-info">MODERATE:</strong> 150 mm - moderate rainfall for the month.
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="small">
+          <strong class="text-primary">WET:</strong> 320 mm - heavy or frequent rainfall for the month.
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
 <div class="row g-3 mb-4">
   <div class="col-6 col-lg-3">
     <div class="stat-card">

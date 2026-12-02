@@ -22,7 +22,7 @@ def _format_alert_sms(notification):
     severity = notification.get_severity_display().upper()
     water_quality_advice = None
     if notification.alert_type == AlertType.WATER_QUALITY:
-        water_quality_advice = 'Kailangan nang palitan ang filter.'
+        water_quality_advice = 'The filter needs to be replaced.'
         title = notification.title
         for prefix in ('IoT Water Quality ', 'Water Quality '):
             if title.startswith(prefix):
